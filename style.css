@@ -24,9 +24,27 @@ h1{
 
 #game-arena{
     border: 5px solid #666;
-    height: 700px;
-    width: 1000px;
+    height: 600px;
+    width: 600px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
     background-color: #333;
     position: relative;
+}
+
+#start{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#start button{
+    background-color: orangered;
+    color: white;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: larger;
+    cursor: pointer;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 0 10px black;
 }
