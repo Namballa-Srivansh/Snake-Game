@@ -11,11 +11,52 @@ document.addEventListener("DOMContentLoaded", () =>{
     let snake = [{x: 160, y: 200}, {x: 140, y: 200}, {x: 120, y: 200}];
     let dx = cellSize
     let dy = 0;
-    let container = document.getElementById("container")
+    let container = document.getElementById("container");
+    let startButton = document.getElementById("start-button");
+
+    function drawScoreBoard(){
+        scoreBoard.textContent = `Score : ${score}`;
+    }
+
+    function drawDiv(x, y, className){
+        const div = document.createElement('div');
+        div.classList.add(className);
+        div.style.top = `${y}px`;
+        div.style.left = `${x}px`;
+        return div;
+    }
+
+    function drawFoodAndSnake(){
+        gameArena.innerHTML = '';
+
+        snake.forEach((snakecell) => {
+            const element = drawDiv(snakecell.x, snakecell.y, 'snake');
+            gameArena.appendChild(element)
+        })
+        const foodElement = drawDiv(food.x, food.y, 'food');
+        gameArena.appendChild(foodElement);
+    }
+
+    function gameLoop(){
+        setInterval(() => {
+            drawScoreBoard()
+            drawFoodAndSnake()
+        }, 1000)
+    }
+
+    function runGame() {
+        gameStarted = true;
+        gameLoop()
+    }
 
 
     function startGame (){
         
+        startButton.addEventListener('click', () => {
+            startButton.style.display = 'none';
+            runGame()
+        })
+
     }
 
         startGame();
