@@ -19,14 +19,17 @@ document.addEventListener("DOMContentLoaded", () =>{
     }
 
     function drawDiv(x, y, className){
+
         const div = document.createElement('div');
         div.classList.add(className);
         div.style.top = `${y}px`;
         div.style.left = `${x}px`;
         return div;
+
     }
 
     function drawFoodAndSnake(){
+
         gameArena.innerHTML = '';
 
         snake.forEach((snakecell) => {
@@ -35,16 +38,36 @@ document.addEventListener("DOMContentLoaded", () =>{
         })
         const foodElement = drawDiv(food.x, food.y, 'food');
         gameArena.appendChild(foodElement);
+
+    }
+
+    function updateSnake(){
+        
+        const newHead = {x: snake[0].x + dx, y: snake[0].y + dy} ;
+        snake.unshift(newHead);
+
+        if(newHead.x == food.x && newHead.y == food.y){
+            score += 5
+        }
+        else{
+            snake.pop();
+        }
+        
     }
 
     function gameLoop(){
+
         setInterval(() => {
+
+            updateSnake();
             drawScoreBoard()
             drawFoodAndSnake()
+
         }, 1000)
     }
 
     function runGame() {
+
         gameStarted = true;
         gameLoop()
     }
