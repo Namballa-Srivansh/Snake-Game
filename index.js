@@ -11,8 +11,9 @@ document.addEventListener("DOMContentLoaded", () =>{
     let snake = [{x: 160, y: 200}, {x: 140, y: 200}, {x: 120, y: 200}];
     let dx = cellSize
     let dy = 0;
-    let container = document.getElementById("container");
     let startButton = document.getElementById("start-button");
+
+    let gameSpeed = 200;
 
     function drawScoreBoard(){
         scoreBoard.textContent = `Score : ${score}`;
@@ -44,8 +45,8 @@ document.addEventListener("DOMContentLoaded", () =>{
     function moveFood(){
         let newX, newY;
         do{
-            newX = Math.floor(Math.random() * ((arenaSize - cellSize) / cellSize) * cellSize)
-            newX = Math.floor(Math.random() * ((arenaSize - cellSize) / cellSize) * cellSize)
+            newX = Math.floor(Math.random() * ((arenaSize - cellSize) / cellSize)) * cellSize
+            newY = Math.floor(Math.random() * ((arenaSize - cellSize) / cellSize)) * cellSize
         }
         while(snake.some(snakecell => snakecell.x === newX && snakecell.y === newY))
 
@@ -59,6 +60,13 @@ document.addEventListener("DOMContentLoaded", () =>{
 
         if(newHead.x == food.x && newHead.y == food.y){
             score += 5
+
+            if(gameSpeed > 30){
+                clearInterval(intervalID);
+                gameSpeed -= 10;
+                gameLoop()
+            }
+            
             moveFood()
         }
         else{
@@ -83,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () =>{
 
     function gameLoop(){
 
-        setInterval(() => {
+        intervalID = setInterval(() => {
 
             if(!gameStarted) return;
 
@@ -99,13 +107,50 @@ document.addEventListener("DOMContentLoaded", () =>{
             drawFoodAndSnake()
             console.log(dx,dy)
 
-        }, 500)
+        }, gameSpeed)
     }
+
+    function changeDirection(e) {
+
+        const LEFT_Key = 37;
+        const RIGHT_Key = 39;
+        const UP_Key = 38;
+        const DOWN_Key = 40;
+    
+        const keyPressed = e.keyCode;
+    
+        const isGoingUp = dy === -cellSize;
+        const isGoingDown = dy === cellSize;
+        const isGoingLeft = dx === -cellSize;
+        const isGoingRight = dx === cellSize;
+    
+        if (keyPressed === LEFT_Key && !isGoingRight) {
+            dy = 0; dx = -cellSize;
+        }
+    
+        if (keyPressed === RIGHT_Key && !isGoingLeft) {
+            dy = 0; dx = cellSize;
+        }
+    
+        if (keyPressed === UP_Key && !isGoingDown) {
+            dy = -cellSize; dx = 0;
+        }
+    
+        if (keyPressed === DOWN_Key && !isGoingUp) {
+            dy = cellSize; dx = 0;
+        }
+    }
+    
 
     function runGame() {
 
-        gameStarted = true;
-        gameLoop()
+        if(!gameStarted) {
+            
+            gameStarted = true;
+            gameLoop()
+            document.addEventListener('keydown', changeDirection);
+        }
+
     }
 
 
